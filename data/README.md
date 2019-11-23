@@ -1,0 +1,1 @@
+Ratings from the MovieLens ml-latest-small data set, GroupLens Research, 2018. Only movies with at least 100 ratings are kept, user ids are written as u and the number, and movie titles are used as names.
