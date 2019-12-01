@@ -33,3 +33,18 @@ def similar_movies(frame, title, limit):
         found.append((name, score))
     found.sort(key=lambda item: (-item[1], item[0]))
     return found[:limit]
+
+
+def recommend_for_user(frame, user, limit):
+    user_rows = frame[frame["user"] == user]
+    if len(user_rows) == 0:
+        return []
+    best = user_rows.sort_values(["rating", "movie"], ascending=[False, True]).iloc[0]["movie"]
+    seen = set(user_rows["movie"].tolist())
+    picks = []
+    for name, score in similar_movies(frame, best, 20):
+        if name not in seen:
+            picks.append(name)
+        if len(picks) >= limit:
+            break
+    return picks
