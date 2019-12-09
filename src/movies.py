@@ -38,7 +38,7 @@ def similar_movies(frame, title, limit):
 def recommend_for_user(frame, user, limit):
     user_rows = frame[frame["user"] == user]
     if len(user_rows) == 0:
-        return []
+        return list(popularity(frame).index[:limit])
     best = user_rows.sort_values(["rating", "movie"], ascending=[False, True]).iloc[0]["movie"]
     seen = set(user_rows["movie"].tolist())
     picks = []
