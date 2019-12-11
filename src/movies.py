@@ -48,3 +48,10 @@ def recommend_for_user(frame, user, limit):
         if len(picks) >= limit:
             break
     return picks
+
+
+def popularity_gap(frame):
+    scores = popularity(frame)
+    if len(scores) < 2:
+        return 0.0
+    return float(scores.iloc[0] - scores.iloc[1])
