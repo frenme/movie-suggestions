@@ -55,3 +55,7 @@ def popularity_gap(frame):
     if len(scores) < 2:
         return 0.0
     return float(scores.iloc[0] - scores.iloc[1])
+
+
+def top_movies(frame, limit):
+    return list(popularity(frame).index[:limit])
